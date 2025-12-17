@@ -1,0 +1,62 @@
+import numpy as np
+
+# -----------------------------
+# True values (y)
+# -----------------------------
+y = np.array([
+    [2],
+    [4],
+    [6],
+    [8],
+    [10],
+    [12],
+    [14],
+    [16],
+    [18],
+    [20]
+], dtype=float)
+
+# -----------------------------
+# Predicted values (y_hat)
+# -----------------------------
+y_pred = np.array([
+    [1.8],
+    [4.5],
+    [5.6],
+    [7.9],
+    [10.2],
+    [11.0],
+    [15.5],
+    [14.0],
+    [20.0],
+    [18.5]
+], dtype=float)
+
+# -----------------------------
+# Huber Loss Function
+# -----------------------------
+def huber_loss(y_true, y_pred, delta=1.0):
+    error = y_true - y_pred
+    abs_error = np.abs(error)
+
+    quadratic = np.minimum(abs_error, delta)
+    linear = abs_error - quadratic
+
+    loss = 0.5 * quadratic**2 + delta * linear
+    return np.mean(loss)
+
+# -----------------------------
+# Calculate Loss
+# -----------------------------
+loss = huber_loss(y, y_pred)
+
+# -----------------------------
+# Display Results
+# -----------------------------
+print("True values (y):")
+print(y.flatten())
+
+print("\nPredicted values (y_hat):")
+print(y_pred.flatten())
+
+print("\nHuber Loss:", loss)
